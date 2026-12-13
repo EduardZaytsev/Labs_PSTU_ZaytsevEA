@@ -14,9 +14,9 @@ int main() {
     float f4 = pow(fa, 3);
     float f5 = 4*f4*fb;
     float f6 = pow(fa, 2);
-    float f7 = pow(fb, 4);
+    float f7 = pow(fb, 2);
     float f8 = 6*f6*f7;
-    float f9 = f2-f6+f7;
+    float f9 = f3-f5+f8;
     float f10 = f2-f9;
     float f11 = pow(fb, 4);
     float f12 = pow(fb, 3);
@@ -36,7 +36,6 @@ int main() {
     cout << "b^4 = " << f11 << endl;
     cout << "b^3 = " << f12 << endl;
     cout << "4*a*b^3 = " << f13 << endl;
-    cout << "4*a*b^3 = " << f13 << endl;
     cout << "b^4 - 4*a*b^3 = " << f14 << endl;
     cout << "( (a - b)^4 - (a^4 - 4*a^3*b + 6*a^2*b^2) )/(b^4 - 4*a*b^3) = " << f15 << endl;
 
@@ -48,9 +47,9 @@ int main() {
     double d4 = pow(da, 3);
     double d5 = 4*d4*db;
     double d6 = pow(da, 2);
-    double d7 = pow(db, 4);
+    double d7 = pow(db, 2);
     double d8 = 6*d6*d7;
-    double d9 = d2-d6+d7;
+    double d9 = d3-d5+d8;
     double d10 = d2-d9;
     double d11 = pow(db, 4);
     double d12 = pow(db, 3);
@@ -77,10 +76,10 @@ int main() {
     int n = 5;
     int m = 3;
     int r1 = n---m;
+    n = 5;
     int r2 = m--<n;
+    m = 3;
     int r3 = n++>m;
-    cout << "n = " << n << endl;
-    cout<< "m = " << m << endl;
     cout << "n---m = " << r1 << endl;
     cout << "Пояснение: n-- возвращает старое значение 5, 5-3 = 2, n становится 4" << endl;
     cout << "m--<n = " << r2 << endl;
