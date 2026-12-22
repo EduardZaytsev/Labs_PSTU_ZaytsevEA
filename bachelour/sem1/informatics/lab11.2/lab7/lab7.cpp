@@ -54,8 +54,7 @@ char* remove_element(char *arr, int n, int pos, int &new_n) {
     char *res = new char[new_n > 0 ? new_n : 1];
     int k = 0;
     for (int i = 0; i < n; i++) {
-        if (i == pos) continue;
-        res[k++] = arr[i];
+        if (i != pos) res[k++] = arr[i];
     }
     return res;
 }
@@ -65,8 +64,8 @@ int* remove_element(int *arr, int n, int pos, int &new_n) {
     int *res = new int[new_n > 0 ? new_n : 1];
     int k = 0;
     for (int i = 0; i < n; i++) {
-        if (i == pos) continue;
-        res[k++] = arr[i];
+        if (i != pos) res[k++] = arr[i];
+        
     }
     return res;
 }
@@ -76,8 +75,7 @@ double* remove_element(double *arr, int n, int pos, int &new_n) {
     double *res = new double[new_n > 0 ? new_n : 1];
     int k = 0;
     for (int i = 0; i < n; i++) {
-        if (i == pos) continue;
-        res[k++] = arr[i];
+        if (i != pos) res[k++] = arr[i];
     }
     return res;
 }
@@ -92,8 +90,7 @@ T* remove_element_t(T *arr, int n, int pos, int &new_n) {
     T *res = new T[new_n > 0 ? new_n : 1];
     int k = 0;
     for (int i = 0; i < n; i++) {
-        if (i == pos) continue;
-        res[k++] = arr[i];
+        if (i != pos) res[k++] = arr[i];
     }
     return res;
 }
@@ -121,15 +118,21 @@ double solve_iteration(Func f, double a, double b, double eps) {
     double x = (a + b) / 2.0;
     double x_prev;
     int iter = 0;
+
+    cout << "  Начальное приближение x0 = (a+b)/2 = " << x << "\n";
+    cout << "  Точность eps = " << eps << "\n\n";
+    cout << "  Итерация |        x          |   |x - x_prev|  \n";
+    cout << "  ---------+-------------------+-----------------\n";
+
     do {
         x_prev = x;
         x = f(x_prev);
         iter++;
-        if (iter > 100000) {
-            cout << "Метод не сошёлся за 100000 итераций\n";
-            break;
-        }
+        cout << "  " << iter << "\t   | " << x << "\t| "
+             << fabs(x - x_prev) << "\n";
     } while (fabs(x - x_prev) > eps);
+
+    cout << "\n  Сошлось за " << iter << " итераций.\n";
     return x;
 }
 
